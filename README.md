@@ -30,14 +30,50 @@
 
 Smart Medicine Inventory does that comparison continuously and puts the answer on one screen: **what needs attention right now, and how urgent is it?**
 
-## Try it
+## How to install
 
-| Download | Works on | Needs Java? | Start |
+| Option | Works on | Needs Java? | Download |
 | --- | --- | --- | --- |
-| [**MedicineInventory_Windows_App.zip**](https://github.com/varshitmannem07/smart-medicine-inventory/releases/latest/download/MedicineInventory_Windows_App.zip) | Windows | No, Java is bundled | Unzip, double-click `MedicineInventory.exe` |
-| [**MedicineInventory_JAR.zip**](https://github.com/varshitmannem07/smart-medicine-inventory/releases/latest/download/MedicineInventory_JAR.zip) | Windows, macOS, Linux | Java 11+ | Unzip, double-click `MedicineInventory.jar` |
+| **Windows app** (recommended) | Windows 10 / 11 | No, Java is bundled | [MedicineInventory_Windows_App.zip](https://github.com/varshitmannem07/smart-medicine-inventory/releases/latest/download/MedicineInventory_Windows_App.zip) (24.5 MB) |
+| **Runnable JAR** | Windows, macOS, Linux | Java 11 or newer | [MedicineInventory_JAR.zip](https://github.com/varshitmannem07/smart-medicine-inventory/releases/latest/download/MedicineInventory_JAR.zip) (63 KB) |
+| **From source** | Any | JDK 11 or newer | See [Run from source](#run-from-source) |
 
-Windows may show *"Windows protected your PC"* for the unsigned `.exe`: click **More info → Run anyway**.
+### Windows app: four steps, no installer
+
+**1. Download.** Open the [latest release](https://github.com/varshitmannem07/smart-medicine-inventory/releases/latest) and click **MedicineInventory_Windows_App.zip** under *Assets*.
+
+<p align="center"><img src="docs/images/install-1-download.png" alt="Release page with MedicineInventory_Windows_App.zip highlighted under Assets" width="820"></p>
+
+**2. Extract.** Open your Downloads folder, select the ZIP and click **Extract all**, then **Extract**. Do not run the app from inside the ZIP, or your changes will not be saved.
+
+<p align="center"><img src="docs/images/install-2-extract.png" alt="File Explorer with the downloaded ZIP selected and the Extract all button highlighted" width="820"></p>
+
+**3. Open.** In the extracted `MedicineInventory` folder, double-click **MedicineInventory** (the blue cross icon). Keep the `app` and `runtime` folders next to it: they contain the program and its own copy of Java.
+
+<p align="center"><img src="docs/images/install-3-open.png" alt="The extracted MedicineInventory folder with MedicineInventory.exe highlighted next to the app and runtime folders" width="820"></p>
+
+> **"Windows protected your PC"?** The app is not signed with a paid certificate, so Windows SmartScreen may warn you the first time. Click **More info**, then **Run anyway**.
+
+**4. Done.** The dashboard opens with the 40 sample batches.
+
+<p align="center"><img src="docs/images/install-4-running.png" alt="Smart Medicine Inventory running as a Windows app, showing the dashboard" width="880"></p>
+
+Your data is saved in `MedicineInventory\app\data\medicines.csv`. Copy that file to back up your inventory. There is no installer: to uninstall, delete the folder (and any reports you exported).
+
+### Runnable JAR (macOS, Linux or Windows with Java)
+
+1. Install Java 11 or newer if `java -version` does not show it ([Temurin](https://adoptium.net) is free).
+2. Download [MedicineInventory_JAR.zip](https://github.com/varshitmannem07/smart-medicine-inventory/releases/latest/download/MedicineInventory_JAR.zip) and extract it.
+3. Double-click `MedicineInventory.jar`, or run:
+
+   ```bash
+   cd MedicineInventory
+   java -jar MedicineInventory.jar
+   ```
+
+Keep `MedicineInventory.jar` and the `data` folder together; the app reads and saves `data/medicines.csv` next to the JAR.
+
+## Try it
 
 Things to try with the 40 sample batches:
 
