@@ -237,8 +237,6 @@ Next steps:
 
 Built by Varshith Mannem, Dorolla Sai Hansika, Mithra, Hruday Reddy, Mahasvin Dommaraju and Virat Thipparthi for CS F213 Object-Oriented Programming at BITS Pilani, Dubai Campus.
 
-Parts of the code and documentation were written with the help of an AI assistant (Claude, by Anthropic). Every screenshot, test result and number shown here comes from running this code.
-
 This is an educational prototype. Do not base real dispensing decisions on it.
 
 ## License
