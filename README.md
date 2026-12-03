@@ -235,7 +235,7 @@ Next steps:
 
 ## Team
 
-Built by Varshith Mannem, Dorolla Sai Hansika, Mithra, Hruday Reddy, Mahasvin Dommaraju and Virat Thipparthi for CS F213 Object-Oriented Programming at BITS Pilani, Dubai Campus.
+Built by Varshith Mannem ([varshitmannem07](https://github.com/varshitmannem07)), Dorolla Sai Hansika, Mithra Rudrashetty ([rudrashettymithra-collab](https://github.com/rudrashettymithra-collab)), Hruday Reddy, Mahasvin Dommaraju and Virat Thipparthi for CS F213 Object-Oriented Programming at BITS Pilani, Dubai Campus.
 
 This is an educational prototype. Do not base real dispensing decisions on it.
 
