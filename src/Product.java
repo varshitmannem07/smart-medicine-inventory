@@ -1,3 +1,9 @@
+/*
+ * The data model's base class and its custom exception:
+ *   Product                  abstract base class (name, quantity)
+ *   InvalidMedicineException thrown for invalid medicine data
+ */
+
 /**
  * Product is the abstract parent class for any item that a store keeps in stock.
  *
@@ -53,4 +59,24 @@ public abstract class Product {
      * Abstract: every concrete subclass must decide what its details look like.
      */
     public abstract String getDetails();
+}
+
+/**
+ * A custom (user-defined) exception for invalid medicine data, for example a
+ * negative quantity, a negative price, an empty name or a duplicate ID.
+ *
+ * OOP concepts shown here:
+ *  - INHERITANCE:        it extends IllegalArgumentException, so it IS-A
+ *                        RuntimeException and does not have to be declared with "throws".
+ *  - EXCEPTION HANDLING: the GUI catches it and shows the message in an error dialog
+ *                        instead of saving bad data or crashing.
+ */
+class InvalidMedicineException extends IllegalArgumentException {
+
+    /**
+     * @param message explanation shown to the user, e.g. "Negative quantity"
+     */
+    public InvalidMedicineException(String message) {
+        super(message);
+    }
 }

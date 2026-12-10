@@ -186,19 +186,27 @@ The full explanation, with diagrams and test evidence, is in the [project report
 
 ## Project structure
 
+12 source files, two per team member. Files that hold several classes have one `public` class (or none) and list their classes at the top.
+
+| File | Classes inside | What it does | Explained by |
+| --- | --- | --- | --- |
+| `Main.java` | `Main` | Starts the app, finds the data file | Varshith Mannem |
+| `InventoryGUI.java` | `InventoryGUI` | Main window: cards, table, alerts, chart | Varshith Mannem |
+| `Product.java` | `Product`, `InvalidMedicineException` | Abstract base class and custom exception | Dorolla Sai Hansika |
+| `Medicine.java` | `Medicine` | Batch data and the expiry / stock rules | Dorolla Sai Hansika |
+| `AlertService.java` | `AlertService`, `ExpiryAlertService`, `StockAlertService` | Alert interface and its two implementations | Mithra Rudrashetty |
+| `InventoryStats.java` | `InventoryStats` | Dashboard numbers | Mithra Rudrashetty |
+| `InventoryManager.java` | `InventoryManager` | Add, edit, delete, search, adjust stock, safe save | Hruday Reddy |
+| `MedicineFormDialog.java` | `MedicineFormDialog` | Add / Edit form with live preview | Hruday Reddy |
+| `FileManager.java` | `FileManager`, `ReportExporter` | Load / save the CSV, export the report | Mahasvin Dommaraju |
+| `InventoryTest.java` | `InventoryTest` | 22 automated tests | Mahasvin Dommaraju |
+| `UIComponents.java` | `Theme`, `CardPanel`, `StatCard`, `RoundedButton`, `RoundedBorder`, `SearchField` | Custom Swing components | Virat Thipparthi |
+| `Renderers.java` | `CellRenderer`, `StatusPillRenderer`, `AlertCellRenderer`, `StatusChart` | Table cells, status badges, alert list, chart | Virat Thipparthi |
+
 ```
-src/
-  Product.java  Medicine.java  InvalidMedicineException.java    model and rules
-  AlertService.java  ExpiryAlertService.java  StockAlertService.java
-  InventoryManager.java  InventoryStats.java                     business logic
-  FileManager.java  ReportExporter.java                          file handling
-  Main.java  InventoryGUI.java  MedicineFormDialog.java  Theme.java
-  CardPanel.java  StatCard.java  RoundedButton.java  RoundedBorder.java
-  SearchField.java  CellRenderer.java  StatusPillRenderer.java
-  AlertCellRenderer.java  StatusChart.java                       Swing user interface
-  InventoryTest.java                                             22 automated tests
-data/medicines.csv                                               40 sample batches
-docs/                                                            report and images
+src/                12 .java files (24 classes and interfaces)
+data/medicines.csv  40 sample batches
+docs/               project report and images
 ```
 
 ## Run from source
