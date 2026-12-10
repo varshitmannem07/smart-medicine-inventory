@@ -1,11 +1,11 @@
 {
   "java.project.sourcePaths": [
-    "src/app",
-    "src/model",
-    "src/alerts",
-    "src/manager",
-    "src/storage",
-    "src/ui"
+    "src/1_Varshith",
+    "src/2_Hansika",
+    "src/3_Mithra",
+    "src/4_Hruday",
+    "src/5_Mahasvin",
+    "src/6_Virat"
   ],
   "java.project.outputPath": "out"
 }

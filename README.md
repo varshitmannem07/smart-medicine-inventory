@@ -23,19 +23,6 @@
   <img src="docs/images/demo.gif" alt="Tour of the app: dashboard, filtering by expired and low stock, live search, adding a medicine with live status preview, a rejected invalid input, and the adjust stock dialog" width="880">
 </p>
 
-## Find your code
-
-Each team member explains two files. Click your name's links to open the full code with line numbers.
-
-| Team member | Folder | File 1 | File 2 |
-| --- | --- | --- | --- |
-| Varshith Mannem | [`src/app`](https://github.com/varshitmannem07/smart-medicine-inventory/tree/main/src/app) | [Main.java](https://github.com/varshitmannem07/smart-medicine-inventory/blob/main/src/app/Main.java) | [InventoryGUI.java](https://github.com/varshitmannem07/smart-medicine-inventory/blob/main/src/app/InventoryGUI.java) |
-| Dorolla Sai Hansika | [`src/model`](https://github.com/varshitmannem07/smart-medicine-inventory/tree/main/src/model) | [Product.java](https://github.com/varshitmannem07/smart-medicine-inventory/blob/main/src/model/Product.java) | [Medicine.java](https://github.com/varshitmannem07/smart-medicine-inventory/blob/main/src/model/Medicine.java) |
-| Mithra Rudrashetty | [`src/alerts`](https://github.com/varshitmannem07/smart-medicine-inventory/tree/main/src/alerts) | [AlertService.java](https://github.com/varshitmannem07/smart-medicine-inventory/blob/main/src/alerts/AlertService.java) | [InventoryStats.java](https://github.com/varshitmannem07/smart-medicine-inventory/blob/main/src/alerts/InventoryStats.java) |
-| Hruday Reddy | [`src/manager`](https://github.com/varshitmannem07/smart-medicine-inventory/tree/main/src/manager) | [InventoryManager.java](https://github.com/varshitmannem07/smart-medicine-inventory/blob/main/src/manager/InventoryManager.java) | [MedicineFormDialog.java](https://github.com/varshitmannem07/smart-medicine-inventory/blob/main/src/manager/MedicineFormDialog.java) |
-| Mahasvin Dommaraju | [`src/storage`](https://github.com/varshitmannem07/smart-medicine-inventory/tree/main/src/storage) | [FileManager.java](https://github.com/varshitmannem07/smart-medicine-inventory/blob/main/src/storage/FileManager.java) | [InventoryTest.java](https://github.com/varshitmannem07/smart-medicine-inventory/blob/main/src/storage/InventoryTest.java) |
-| Virat Thipparthi | [`src/ui`](https://github.com/varshitmannem07/smart-medicine-inventory/tree/main/src/ui) | [UIComponents.java](https://github.com/varshitmannem07/smart-medicine-inventory/blob/main/src/ui/UIComponents.java) | [Renderers.java](https://github.com/varshitmannem07/smart-medicine-inventory/blob/main/src/ui/Renderers.java) |
-
 ## Why this matters
 
 - **Expired medicine is a safety problem, not just a stock problem.** A batch that quietly passes its date on the shelf can be handed to a patient. Catching it needs someone to compare every expiry date with today, every day.
@@ -137,31 +124,31 @@ The records are fictional. Their dates are chosen so these numbers stay the same
 
 ## How it works
 
-The code is 12 files in 6 folders under `src`, one folder per team member. Each box below is one file, each group is one folder, and the arrows show which part uses which.
+The code is 12 files in 6 folders under `src`, one folder per team member, named after them. Each box below is one file, each group is one folder, and the arrows show which part uses which.
 
 ```mermaid
 flowchart TB
-    subgraph P1["src/app · Varshith: start and main window"]
+    subgraph P1["src/1_Varshith: start and main window"]
         direction LR
         MAIN["Main.java"] --> GUI["InventoryGUI.java"]
     end
-    subgraph P6["src/ui · Virat: how it looks"]
+    subgraph P6["src/6_Virat: how it looks"]
         direction LR
         UI["UIComponents.java"] ~~~ REN["Renderers.java"]
     end
-    subgraph P4["src/manager · Hruday: changing data"]
+    subgraph P4["src/4_Hruday: changing data"]
         direction LR
         FORM["MedicineFormDialog.java"] --> MGR["InventoryManager.java"]
     end
-    subgraph P3["src/alerts · Mithra: alerts and numbers"]
+    subgraph P3["src/3_Mithra: alerts and numbers"]
         direction LR
         ALERT["AlertService.java"] ~~~ STATS["InventoryStats.java"]
     end
-    subgraph P5["src/storage · Mahasvin: files and tests"]
+    subgraph P5["src/5_Mahasvin: files and tests"]
         direction LR
         TEST["InventoryTest.java"] ~~~ FILE["FileManager.java"]
     end
-    subgraph P2["src/model · Hansika: data model"]
+    subgraph P2["src/2_Hansika: data model"]
         direction LR
         MED["Medicine.java"] --> PROD["Product.java"]
     end
@@ -223,34 +210,34 @@ The full explanation, with diagrams and test evidence, is in the [project report
 
 ## Project structure
 
-12 source files in 6 folders, one folder per team member. Files that hold several classes have one `public` class (or none) and list their classes at the top. All classes are in Java's default package, so the folders only group the files: compile them together.
+12 source files in 6 folders, one folder per team member, named after them. Files that hold several classes have one `public` class (or none) and list their classes at the top. All classes are in Java's default package, so the folders only group the files: compile them together.
 
 ```
 src/
-  app/       Main.java, InventoryGUI.java                 Varshith Mannem
-  model/     Product.java, Medicine.java                  Dorolla Sai Hansika
-  alerts/    AlertService.java, InventoryStats.java       Mithra Rudrashetty
-  manager/   InventoryManager.java, MedicineFormDialog.java   Hruday Reddy
-  storage/   FileManager.java, InventoryTest.java         Mahasvin Dommaraju
-  ui/        UIComponents.java, Renderers.java            Virat Thipparthi
+  1_Varshith/   Main.java, InventoryGUI.java
+  2_Hansika/    Product.java, Medicine.java
+  3_Mithra/     AlertService.java, InventoryStats.java
+  4_Hruday/     InventoryManager.java, MedicineFormDialog.java
+  5_Mahasvin/   FileManager.java, InventoryTest.java
+  6_Virat/      UIComponents.java, Renderers.java
 data/medicines.csv   40 sample batches
 docs/                project report and images
 ```
 
 | File | Classes inside | What it does | Explained by |
 | --- | --- | --- | --- |
-| `src/app/Main.java` | `Main` | Starts the app, finds the data file | Varshith Mannem |
-| `src/app/InventoryGUI.java` | `InventoryGUI` | Main window: cards, table, alerts, chart | Varshith Mannem |
-| `src/model/Product.java` | `Product`, `InvalidMedicineException` | Abstract base class and custom exception | Dorolla Sai Hansika |
-| `src/model/Medicine.java` | `Medicine` | Batch data and the expiry / stock rules | Dorolla Sai Hansika |
-| `src/alerts/AlertService.java` | `AlertService`, `ExpiryAlertService`, `StockAlertService` | Alert interface and its two implementations | Mithra Rudrashetty |
-| `src/alerts/InventoryStats.java` | `InventoryStats` | Dashboard numbers | Mithra Rudrashetty |
-| `src/manager/InventoryManager.java` | `InventoryManager` | Add, edit, delete, search, adjust stock, safe save | Hruday Reddy |
-| `src/manager/MedicineFormDialog.java` | `MedicineFormDialog` | Add / Edit form with live preview | Hruday Reddy |
-| `src/storage/FileManager.java` | `FileManager`, `ReportExporter` | Load / save the CSV, export the report | Mahasvin Dommaraju |
-| `src/storage/InventoryTest.java` | `InventoryTest` | 22 automated tests | Mahasvin Dommaraju |
-| `src/ui/UIComponents.java` | `Theme`, `CardPanel`, `StatCard`, `RoundedButton`, `RoundedBorder`, `SearchField` | Custom Swing components | Virat Thipparthi |
-| `src/ui/Renderers.java` | `CellRenderer`, `StatusPillRenderer`, `AlertCellRenderer`, `StatusChart` | Table cells, status badges, alert list, chart | Virat Thipparthi |
+| `src/1_Varshith/Main.java` | `Main` | Starts the app, finds the data file | Varshith Mannem |
+| `src/1_Varshith/InventoryGUI.java` | `InventoryGUI` | Main window: cards, table, alerts, chart | Varshith Mannem |
+| `src/2_Hansika/Product.java` | `Product`, `InvalidMedicineException` | Abstract base class and custom exception | Dorolla Sai Hansika |
+| `src/2_Hansika/Medicine.java` | `Medicine` | Batch data and the expiry / stock rules | Dorolla Sai Hansika |
+| `src/3_Mithra/AlertService.java` | `AlertService`, `ExpiryAlertService`, `StockAlertService` | Alert interface and its two implementations | Mithra Rudrashetty |
+| `src/3_Mithra/InventoryStats.java` | `InventoryStats` | Dashboard numbers | Mithra Rudrashetty |
+| `src/4_Hruday/InventoryManager.java` | `InventoryManager` | Add, edit, delete, search, adjust stock, safe save | Hruday Reddy |
+| `src/4_Hruday/MedicineFormDialog.java` | `MedicineFormDialog` | Add / Edit form with live preview | Hruday Reddy |
+| `src/5_Mahasvin/FileManager.java` | `FileManager`, `ReportExporter` | Load / save the CSV, export the report | Mahasvin Dommaraju |
+| `src/5_Mahasvin/InventoryTest.java` | `InventoryTest` | 22 automated tests | Mahasvin Dommaraju |
+| `src/6_Virat/UIComponents.java` | `Theme`, `CardPanel`, `StatCard`, `RoundedButton`, `RoundedBorder`, `SearchField` | Custom Swing components | Virat Thipparthi |
+| `src/6_Virat/Renderers.java` | `CellRenderer`, `StatusPillRenderer`, `AlertCellRenderer`, `StatusChart` | Table cells, status badges, alert list, chart | Virat Thipparthi |
 
 ## Run from source
 
