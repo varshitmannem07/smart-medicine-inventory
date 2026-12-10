@@ -1,0 +1,11 @@
+{
+  "java.project.sourcePaths": [
+    "src/app",
+    "src/model",
+    "src/alerts",
+    "src/manager",
+    "src/storage",
+    "src/ui"
+  ],
+  "java.project.outputPath": "out"
+}

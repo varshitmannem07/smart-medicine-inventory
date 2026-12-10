@@ -124,31 +124,31 @@ The records are fictional. Their dates are chosen so these numbers stay the same
 
 ## How it works
 
-The code is 12 files, two per team member. Each box below is one file; each group is the person who explains it, and the arrows show which part uses which.
+The code is 12 files in 6 folders under `src`, one folder per team member. Each box below is one file, each group is one folder, and the arrows show which part uses which.
 
 ```mermaid
 flowchart TB
-    subgraph P1["1 · Varshith: start and main window"]
+    subgraph P1["src/app · Varshith: start and main window"]
         direction LR
         MAIN["Main.java"] --> GUI["InventoryGUI.java"]
     end
-    subgraph P6["6 · Virat: how it looks"]
+    subgraph P6["src/ui · Virat: how it looks"]
         direction LR
         UI["UIComponents.java"] ~~~ REN["Renderers.java"]
     end
-    subgraph P4["4 · Hruday: changing data"]
+    subgraph P4["src/manager · Hruday: changing data"]
         direction LR
         FORM["MedicineFormDialog.java"] --> MGR["InventoryManager.java"]
     end
-    subgraph P3["3 · Mithra: alerts and numbers"]
+    subgraph P3["src/alerts · Mithra: alerts and numbers"]
         direction LR
         ALERT["AlertService.java"] ~~~ STATS["InventoryStats.java"]
     end
-    subgraph P5["5 · Mahasvin: files and tests"]
+    subgraph P5["src/storage · Mahasvin: files and tests"]
         direction LR
         TEST["InventoryTest.java"] ~~~ FILE["FileManager.java"]
     end
-    subgraph P2["2 · Hansika: data model"]
+    subgraph P2["src/model · Hansika: data model"]
         direction LR
         MED["Medicine.java"] --> PROD["Product.java"]
     end
@@ -210,40 +210,46 @@ The full explanation, with diagrams and test evidence, is in the [project report
 
 ## Project structure
 
-12 source files, two per team member. Files that hold several classes have one `public` class (or none) and list their classes at the top.
+12 source files in 6 folders, one folder per team member. Files that hold several classes have one `public` class (or none) and list their classes at the top. All classes are in Java's default package, so the folders only group the files: compile them together.
+
+```
+src/
+  app/       Main.java, InventoryGUI.java                 Varshith Mannem
+  model/     Product.java, Medicine.java                  Dorolla Sai Hansika
+  alerts/    AlertService.java, InventoryStats.java       Mithra Rudrashetty
+  manager/   InventoryManager.java, MedicineFormDialog.java   Hruday Reddy
+  storage/   FileManager.java, InventoryTest.java         Mahasvin Dommaraju
+  ui/        UIComponents.java, Renderers.java            Virat Thipparthi
+data/medicines.csv   40 sample batches
+docs/                project report and images
+```
 
 | File | Classes inside | What it does | Explained by |
 | --- | --- | --- | --- |
-| `Main.java` | `Main` | Starts the app, finds the data file | Varshith Mannem |
-| `InventoryGUI.java` | `InventoryGUI` | Main window: cards, table, alerts, chart | Varshith Mannem |
-| `Product.java` | `Product`, `InvalidMedicineException` | Abstract base class and custom exception | Dorolla Sai Hansika |
-| `Medicine.java` | `Medicine` | Batch data and the expiry / stock rules | Dorolla Sai Hansika |
-| `AlertService.java` | `AlertService`, `ExpiryAlertService`, `StockAlertService` | Alert interface and its two implementations | Mithra Rudrashetty |
-| `InventoryStats.java` | `InventoryStats` | Dashboard numbers | Mithra Rudrashetty |
-| `InventoryManager.java` | `InventoryManager` | Add, edit, delete, search, adjust stock, safe save | Hruday Reddy |
-| `MedicineFormDialog.java` | `MedicineFormDialog` | Add / Edit form with live preview | Hruday Reddy |
-| `FileManager.java` | `FileManager`, `ReportExporter` | Load / save the CSV, export the report | Mahasvin Dommaraju |
-| `InventoryTest.java` | `InventoryTest` | 22 automated tests | Mahasvin Dommaraju |
-| `UIComponents.java` | `Theme`, `CardPanel`, `StatCard`, `RoundedButton`, `RoundedBorder`, `SearchField` | Custom Swing components | Virat Thipparthi |
-| `Renderers.java` | `CellRenderer`, `StatusPillRenderer`, `AlertCellRenderer`, `StatusChart` | Table cells, status badges, alert list, chart | Virat Thipparthi |
-
-```
-src/                12 .java files (24 classes and interfaces)
-data/medicines.csv  40 sample batches
-docs/               project report and images
-```
+| `src/app/Main.java` | `Main` | Starts the app, finds the data file | Varshith Mannem |
+| `src/app/InventoryGUI.java` | `InventoryGUI` | Main window: cards, table, alerts, chart | Varshith Mannem |
+| `src/model/Product.java` | `Product`, `InvalidMedicineException` | Abstract base class and custom exception | Dorolla Sai Hansika |
+| `src/model/Medicine.java` | `Medicine` | Batch data and the expiry / stock rules | Dorolla Sai Hansika |
+| `src/alerts/AlertService.java` | `AlertService`, `ExpiryAlertService`, `StockAlertService` | Alert interface and its two implementations | Mithra Rudrashetty |
+| `src/alerts/InventoryStats.java` | `InventoryStats` | Dashboard numbers | Mithra Rudrashetty |
+| `src/manager/InventoryManager.java` | `InventoryManager` | Add, edit, delete, search, adjust stock, safe save | Hruday Reddy |
+| `src/manager/MedicineFormDialog.java` | `MedicineFormDialog` | Add / Edit form with live preview | Hruday Reddy |
+| `src/storage/FileManager.java` | `FileManager`, `ReportExporter` | Load / save the CSV, export the report | Mahasvin Dommaraju |
+| `src/storage/InventoryTest.java` | `InventoryTest` | 22 automated tests | Mahasvin Dommaraju |
+| `src/ui/UIComponents.java` | `Theme`, `CardPanel`, `StatCard`, `RoundedButton`, `RoundedBorder`, `SearchField` | Custom Swing components | Virat Thipparthi |
+| `src/ui/Renderers.java` | `CellRenderer`, `StatusPillRenderer`, `AlertCellRenderer`, `StatusChart` | Table cells, status badges, alert list, chart | Virat Thipparthi |
 
 ## Run from source
 
 Requires a JDK, version 11 or newer ([Temurin](https://adoptium.net) is free).
 
 ```bash
-javac --release 11 -d out src/*.java    # Windows PowerShell: (Get-ChildItem src\*.java).FullName
+javac --release 11 -d out src/*/*.java  # Windows PowerShell: (Get-ChildItem src -Recurse -Filter *.java).FullName
 java -cp out Main                       # start the app
 java -cp out InventoryTest              # run the tests
 ```
 
-Run from the project folder so `data/medicines.csv` is found. Any IDE works too: open the folder, mark `src` as the source root, and run `Main`.
+Run from the project folder so `data/medicines.csv` is found. Any IDE works too: in VS Code open the folder and run `Main` (the six source folders are set in `.vscode/settings.json`); in IntelliJ mark each folder under `src` as a source root.
 
 ## Tests
 

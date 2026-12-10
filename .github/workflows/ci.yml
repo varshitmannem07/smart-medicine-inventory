@@ -24,7 +24,7 @@ jobs:
           distribution: temurin
           java-version: ${{ matrix.java }}
       - name: Compile (ASCII-only sources)
-        run: javac --release 11 -encoding US-ASCII -d out src/*.java
+        run: javac --release 11 -encoding US-ASCII -d out src/*/*.java
       - name: Run the 22 automated tests
         run: java -cp out InventoryTest
       - name: Build runnable JAR

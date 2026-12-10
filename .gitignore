@@ -11,7 +11,8 @@ dist/
 # IDE and OS files
 .idea/
 *.iml
-.vscode/
+.vscode/*
+!.vscode/settings.json
 .settings/
 .project
 .classpath
