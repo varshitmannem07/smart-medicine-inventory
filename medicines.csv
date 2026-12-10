@@ -1,0 +1,41 @@
+id,name,category,batch,quantity,price,expiry
+M01,Paracetamol 500mg,Analgesic,B101,120,8.50,2027-06-20
+M02,Cetirizine 10mg,Antihistamine,B102,25,12.00,2026-12-28
+M03,Vitamin C 500mg,Supplement,B103,4,18.00,2027-08-15
+M04,Amoxicillin 250mg,Antibiotic,B104,15,20.00,2026-11-01
+M05,Ibuprofen 400mg,Analgesic,B105,6,9.00,2026-12-20
+M06,Metformin 500mg,Antidiabetic,B106,80,15.50,2027-03-10
+M07,Omeprazole 20mg,Antacid,B107,40,22.00,2026-12-31
+M08,Azithromycin 500mg,Antibiotic,B108,3,35.00,2027-02-14
+M09,Salbutamol Inhaler,Respiratory,B109,12,28.00,2026-11-20
+M10,Insulin Glargine,Antidiabetic,B110,8,95.00,2027-01-02
+M11,Loratadine 10mg,Antihistamine,B111,60,10.00,2027-09-30
+M12,ORS Sachets,Rehydration,B112,150,2.50,2027-04-18
+M13,Amlodipine 5mg,Cardiovascular,B113,55,14.00,2027-05-05
+M14,Cough Syrup 100ml,Respiratory,B114,18,16.00,2026-10-15
+M15,Multivitamin Tablets,Supplement,B115,9,25.00,2027-11-30
+M16,Atorvastatin 20mg,Cardiovascular,B116,70,18.00,2027-07-12
+M17,Pantoprazole 40mg,Antacid,B117,35,19.50,2027-04-02
+M18,Diclofenac Gel 30g,Analgesic,B118,22,14.75,2026-12-15
+M19,Clopidogrel 75mg,Cardiovascular,B119,7,32.00,2027-06-30
+M20,Levothyroxine 50mcg,Hormone,B120,90,11.25,2027-10-18
+M21,Montelukast 10mg,Respiratory,B121,28,24.00,2026-11-28
+M22,Ciprofloxacin 500mg,Antibiotic,B122,2,27.50,2027-03-22
+M23,Doxycycline 100mg,Antibiotic,B123,45,21.00,2027-01-25
+M24,Losartan 50mg,Cardiovascular,B124,64,16.80,2027-08-09
+M25,Fexofenadine 120mg,Antihistamine,B125,33,15.00,2026-12-24
+M26,Folic Acid 5mg,Supplement,B126,140,4.50,2028-01-31
+M27,Calcium + Vitamin D3,Supplement,B127,5,22.50,2027-05-20
+M28,Insulin Lispro,Antidiabetic,B128,6,88.00,2026-12-29
+M29,Glimepiride 2mg,Antidiabetic,B129,50,13.20,2027-09-14
+M30,Prednisolone 5mg,Corticosteroid,B130,38,9.80,2026-11-10
+M31,Hydrocortisone Cream 1%,Dermatology,B131,17,12.40,2027-02-03
+M32,Clotrimazole Cream 20g,Dermatology,B132,26,10.60,2027-06-08
+M33,Ondansetron 4mg,Antiemetic,B133,9,29.00,2027-01-19
+M34,Loperamide 2mg,Antidiarrheal,B134,48,7.25,2027-12-05
+M35,Aspirin 75mg,Cardiovascular,B135,200,3.50,2027-11-11
+M36,Saline Nasal Spray,Respiratory,B136,31,8.90,2026-12-10
+M37,Chlorhexidine Mouthwash,Antiseptic,B137,24,13.00,2027-04-27
+M38,Paracetamol Syrup 120ml,Analgesic,B138,14,11.50,2026-12-02
+M39,Zinc Tablets 20mg,Supplement,B139,85,6.00,2027-08-31
+M40,Lubricant Eye Drops 10ml,Ophthalmic,B140,3,17.00,2027-03-15

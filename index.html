@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Medicine Inventory &amp; Expiry Alert System - Live demo</title>
+  <meta name="description" content="Live demo of a Java Swing medicine inventory app with expiry and low-stock alerts, running in the browser.">
+  <link rel="icon" href="icon.png" type="image/png">
+  <script src="https://cjrtnc.leaningtech.com/5.0/loader.js"></script>
+  <style>
+    :root {
+      --navy: #0B1F3A; --navy2: #123A6B; --blue: #2563EB; --bg: #F3F5F9;
+      --text: #0F172A; --muted: #64748B; --border: #E2E8F0;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+    header { background: linear-gradient(90deg, var(--navy), var(--navy2)); color: #fff; padding: 14px 24px; }
+    .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; justify-content: space-between; max-width: 1500px; margin: 0 auto; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 36px; height: 36px; }
+    h1 { font-size: 20px; margin: 0; font-weight: 600; }
+    .sub { font-size: 13px; color: #BFD3F2; margin-top: 2px; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    nav a, nav button {
+      font: inherit; font-size: 13px; color: #fff; text-decoration: none; cursor: pointer;
+      border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08);
+      padding: 7px 12px; border-radius: 8px;
+    }
+    nav a:hover, nav button:hover { background: rgba(255,255,255,.18); }
+    nav .primary { background: var(--blue); border-color: var(--blue); }
+    .info { max-width: 1500px; margin: 10px auto 8px; padding: 0 24px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+    .info b { color: var(--text); font-weight: 600; }
+    #app { width: calc(100% - 32px); max-width: 1500px; margin: 0 auto 12px; height: max(740px, calc(100vh - 150px));
+           border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fff; }
+    footer { text-align: center; font-size: 12px; color: var(--muted); padding: 4px 0 16px; }
+    footer a { color: var(--muted); }
+    #error { display: none; max-width: 700px; margin: 40px auto; padding: 16px 20px; background: #FEF2F2; border: 1px solid #FECACA; border-radius: 10px; color: #991B1B; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <div class="brand">
+        <img src="icon.png" alt="">
+        <div>
+          <h1>Smart Medicine Inventory &amp; Expiry Alert System</h1>
+          <div class="sub">CS F213 Object-Oriented Programming mini project, BITS Pilani Dubai Campus</div>
+        </div>
+      </div>
+      <nav>
+        <a href="https://github.com/varshitmannem07/smart-medicine-inventory">Source code</a>
+        <a href="https://github.com/varshitmannem07/smart-medicine-inventory/releases/latest">Download app</a>
+        <a href="https://github.com/varshitmannem07/smart-medicine-inventory/blob/main/docs/Smart_Medicine_Inventory_Report.pdf">Report</a>
+        <button id="reset" title="Restore the original 40 sample batches">Reset demo data</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="info">
+    <span><b>Team:</b> Venkata Sai Varshith Mannem, Dorolla Sai Hansika, Mithra Rudrashetty, Hruday Reddy, Mahasvin Dommaraju, Virat Thipparthi</span>
+    <span>This is the real Java Swing app running in your browser. The first start takes up to half a minute while Java loads. Changes are saved in this browser only.</span>
+  </div>
+
+  <div id="app"></div>
+  <div id="error"></div>
+
+  <footer>Java runs in the browser with <a href="https://cheerpj.com">CheerpJ</a> (Built with CheerpJ). No data leaves your computer.</footer>
+
+  <script type="module">
+    // Folder of this page inside CheerpJ's /app/ mount (the web server root).
+    const base = "/app" + location.pathname.replace(/[^/]*$/, "");
+    const params = new URLSearchParams(location.search);
+
+    document.getElementById("reset").addEventListener("click", () => {
+      if (confirm("Restore the original 40 sample batches? Your changes in this browser will be lost.")) {
+        location.search = "?reset=1";
+      }
+    });
+
+    try {
+      await cheerpjInit({
+        version: 11,
+        // Exported reports go to /files/downloads/, which the browser downloads.
+        javaProperties: ["user.home=/files/downloads"],
+        // Let the app handle its own shortcuts instead of the browser.
+        overrideShortcuts: e => e.key === "F5" || (e.ctrlKey && ["f", "n", "e"].includes(e.key.toLowerCase())),
+      });
+
+      // The app reads data/medicines.csv from its working folder, /files/ (browser storage).
+      // Copy the sample data there on the first visit, or when Reset was clicked.
+      const lib = await cheerpjRunLibrary("");
+      const Files = await lib.java.nio.file.Files;
+      const Paths = await lib.java.nio.file.Paths;
+      const Copy = await lib.java.nio.file.StandardCopyOption;
+      const target = await Paths.get("/files/data/medicines.csv");
+      if (params.has("reset") || !(await Files.exists(target, []))) {
+        await Files.createDirectories(await Paths.get("/files/data"), []);
+        await Files.createDirectories(await Paths.get("/files/downloads"), []);
+        await Files.copy(await Paths.get(base + "medicines.csv"), target, [await Copy.REPLACE_EXISTING]);
+      }
+      if (params.has("reset")) history.replaceState(null, "", location.pathname);
+
+      cheerpjCreateDisplay(-1, -1, document.getElementById("app"));
+      await cheerpjRunJar(base + "MedicineInventory.jar");
+    } catch (e) {
+      console.error(e);
+      const box = document.getElementById("error");
+      box.style.display = "block";
+      box.textContent = "The demo could not start in this browser (" + e + "). Try Chrome or Edge, or download the app instead.";
+    }
+  </script>
+</body>
+</html>
