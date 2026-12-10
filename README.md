@@ -124,31 +124,31 @@ The records are fictional. Their dates are chosen so these numbers stay the same
 
 ## How it works
 
-The code is 12 files in 6 folders under `src`, one folder per team member, named after them. Each box below is one file, each group is one folder, and the arrows show which part uses which.
+The code is 12 files in 6 folders under `src`, one numbered folder per team member. Each box below is one file, each group is one folder, and the arrows show which part uses which.
 
 ```mermaid
 flowchart TB
-    subgraph P1["src/1_Varshith: start and main window"]
+    subgraph P1["src/1: start and main window"]
         direction LR
         MAIN["Main.java"] --> GUI["InventoryGUI.java"]
     end
-    subgraph P6["src/6_Virat: how it looks"]
+    subgraph P6["src/6: how it looks"]
         direction LR
         UI["UIComponents.java"] ~~~ REN["Renderers.java"]
     end
-    subgraph P4["src/4_Hruday: changing data"]
+    subgraph P4["src/4: changing data"]
         direction LR
         FORM["MedicineFormDialog.java"] --> MGR["InventoryManager.java"]
     end
-    subgraph P3["src/3_Mithra: alerts and numbers"]
+    subgraph P3["src/3: alerts and numbers"]
         direction LR
         ALERT["AlertService.java"] ~~~ STATS["InventoryStats.java"]
     end
-    subgraph P5["src/5_Mahasvin: files and tests"]
+    subgraph P5["src/5: files and tests"]
         direction LR
         TEST["InventoryTest.java"] ~~~ FILE["FileManager.java"]
     end
-    subgraph P2["src/2_Hansika: data model"]
+    subgraph P2["src/2: data model"]
         direction LR
         MED["Medicine.java"] --> PROD["Product.java"]
     end
@@ -210,34 +210,34 @@ The full explanation, with diagrams and test evidence, is in the [project report
 
 ## Project structure
 
-12 source files in 6 folders, one folder per team member, named after them. Files that hold several classes have one `public` class (or none) and list their classes at the top. All classes are in Java's default package, so the folders only group the files: compile them together.
+12 source files in 6 folders, one numbered folder per team member. Files that hold several classes have one `public` class (or none) and list their classes at the top. All classes are in Java's default package, so the folders only group the files: compile them together.
 
 ```
 src/
-  1_Varshith/   Main.java, InventoryGUI.java
-  2_Hansika/    Product.java, Medicine.java
-  3_Mithra/     AlertService.java, InventoryStats.java
-  4_Hruday/     InventoryManager.java, MedicineFormDialog.java
-  5_Mahasvin/   FileManager.java, InventoryTest.java
-  6_Virat/      UIComponents.java, Renderers.java
+  1/           Main.java, InventoryGUI.java
+  2/           Product.java, Medicine.java
+  3/           AlertService.java, InventoryStats.java
+  4/           InventoryManager.java, MedicineFormDialog.java
+  5/           FileManager.java, InventoryTest.java
+  6/           UIComponents.java, Renderers.java
 data/medicines.csv   40 sample batches
 docs/                project report and images
 ```
 
 | File | Classes inside | What it does | Explained by |
 | --- | --- | --- | --- |
-| `src/1_Varshith/Main.java` | `Main` | Starts the app, finds the data file | Varshith Mannem |
-| `src/1_Varshith/InventoryGUI.java` | `InventoryGUI` | Main window: cards, table, alerts, chart | Varshith Mannem |
-| `src/2_Hansika/Product.java` | `Product`, `InvalidMedicineException` | Abstract base class and custom exception | Dorolla Sai Hansika |
-| `src/2_Hansika/Medicine.java` | `Medicine` | Batch data and the expiry / stock rules | Dorolla Sai Hansika |
-| `src/3_Mithra/AlertService.java` | `AlertService`, `ExpiryAlertService`, `StockAlertService` | Alert interface and its two implementations | Mithra Rudrashetty |
-| `src/3_Mithra/InventoryStats.java` | `InventoryStats` | Dashboard numbers | Mithra Rudrashetty |
-| `src/4_Hruday/InventoryManager.java` | `InventoryManager` | Add, edit, delete, search, adjust stock, safe save | Hruday Reddy |
-| `src/4_Hruday/MedicineFormDialog.java` | `MedicineFormDialog` | Add / Edit form with live preview | Hruday Reddy |
-| `src/5_Mahasvin/FileManager.java` | `FileManager`, `ReportExporter` | Load / save the CSV, export the report | Mahasvin Dommaraju |
-| `src/5_Mahasvin/InventoryTest.java` | `InventoryTest` | 22 automated tests | Mahasvin Dommaraju |
-| `src/6_Virat/UIComponents.java` | `Theme`, `CardPanel`, `StatCard`, `RoundedButton`, `RoundedBorder`, `SearchField` | Custom Swing components | Virat Thipparthi |
-| `src/6_Virat/Renderers.java` | `CellRenderer`, `StatusPillRenderer`, `AlertCellRenderer`, `StatusChart` | Table cells, status badges, alert list, chart | Virat Thipparthi |
+| `src/1/Main.java` | `Main` | Starts the app, finds the data file | Varshith Mannem |
+| `src/1/InventoryGUI.java` | `InventoryGUI` | Main window: cards, table, alerts, chart | Varshith Mannem |
+| `src/2/Product.java` | `Product`, `InvalidMedicineException` | Abstract base class and custom exception | Dorolla Sai Hansika |
+| `src/2/Medicine.java` | `Medicine` | Batch data and the expiry / stock rules | Dorolla Sai Hansika |
+| `src/3/AlertService.java` | `AlertService`, `ExpiryAlertService`, `StockAlertService` | Alert interface and its two implementations | Mithra Rudrashetty |
+| `src/3/InventoryStats.java` | `InventoryStats` | Dashboard numbers | Mithra Rudrashetty |
+| `src/4/InventoryManager.java` | `InventoryManager` | Add, edit, delete, search, adjust stock, safe save | Hruday Reddy |
+| `src/4/MedicineFormDialog.java` | `MedicineFormDialog` | Add / Edit form with live preview | Hruday Reddy |
+| `src/5/FileManager.java` | `FileManager`, `ReportExporter` | Load / save the CSV, export the report | Mahasvin Dommaraju |
+| `src/5/InventoryTest.java` | `InventoryTest` | 22 automated tests | Mahasvin Dommaraju |
+| `src/6/UIComponents.java` | `Theme`, `CardPanel`, `StatCard`, `RoundedButton`, `RoundedBorder`, `SearchField` | Custom Swing components | Virat Thipparthi |
+| `src/6/Renderers.java` | `CellRenderer`, `StatusPillRenderer`, `AlertCellRenderer`, `StatusChart` | Table cells, status badges, alert list, chart | Virat Thipparthi |
 
 ## Run from source
 
