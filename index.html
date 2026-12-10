@@ -1,113 +1,686 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Smart Medicine Inventory &amp; Expiry Alert System - Live demo</title>
-  <meta name="description" content="Live demo of a Java Swing medicine inventory app with expiry and low-stock alerts, running in the browser.">
-  <link rel="icon" href="icon.png" type="image/png">
-  <script src="https://cjrtnc.leaningtech.com/5.0/loader.js"></script>
-  <style>
-    :root {
-      --navy: #0B1F3A; --navy2: #123A6B; --blue: #2563EB; --bg: #F3F5F9;
-      --text: #0F172A; --muted: #64748B; --border: #E2E8F0;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
-    header { background: linear-gradient(90deg, var(--navy), var(--navy2)); color: #fff; padding: 14px 24px; }
-    .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; justify-content: space-between; max-width: 1500px; margin: 0 auto; }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand img { width: 36px; height: 36px; }
-    h1 { font-size: 20px; margin: 0; font-weight: 600; }
-    .sub { font-size: 13px; color: #BFD3F2; margin-top: 2px; }
-    nav { display: flex; flex-wrap: wrap; gap: 8px; }
-    nav a, nav button {
-      font: inherit; font-size: 13px; color: #fff; text-decoration: none; cursor: pointer;
-      border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08);
-      padding: 7px 12px; border-radius: 8px;
-    }
-    nav a:hover, nav button:hover { background: rgba(255,255,255,.18); }
-    nav .primary { background: var(--blue); border-color: var(--blue); }
-    .info { max-width: 1500px; margin: 10px auto 8px; padding: 0 24px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; }
-    .info b { color: var(--text); font-weight: 600; }
-    #app { width: calc(100% - 32px); max-width: 1500px; margin: 0 auto 12px; height: max(740px, calc(100vh - 150px));
-           border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fff; }
-    footer { text-align: center; font-size: 12px; color: var(--muted); padding: 4px 0 16px; }
-    footer a { color: var(--muted); }
-    #error { display: none; max-width: 700px; margin: 40px auto; padding: 16px 20px; background: #FEF2F2; border: 1px solid #FECACA; border-radius: 10px; color: #991B1B; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Medicine Inventory &amp; Expiry Alert System - Live demo</title>
+<meta name="description" content="Live demo of a medicine inventory app with expiry and low-stock alerts (CS F213 OOP project).">
+<link rel="icon" href="icon.png" type="image/png">
+<style>
+  :root {
+    --bg: #F3F5F9; --card: #fff; --zebra: #F8FAFC; --border: #E2E8F0; --text: #0F172A; --muted: #64748B;
+    --sel: #DBEAFE; --navy: #0B1F3A; --navy2: #123A6B; --blue: #2563EB;
+    --red: #DC2626; --amber: #D97706; --green: #16A34A; --purple: #7C3AED; --teal: #0D9488;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font: 13px "Segoe UI", system-ui, -apple-system, sans-serif; }
+  button { font: inherit; cursor: pointer; }
+  button:disabled { cursor: default; }
+
+  /* page strip above the app */
+  .strip { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; justify-content: space-between; padding: 8px 18px; background: #fff; border-bottom: 1px solid var(--border); }
+  .strip .who { color: var(--muted); font-size: 12px; }
+  .strip .who b { color: var(--text); }
+  .strip nav { display: flex; flex-wrap: wrap; gap: 6px; }
+  .strip a { font-size: 12px; color: var(--text); text-decoration: none; border: 1px solid var(--border); padding: 5px 10px; border-radius: 7px; background: #fff; }
+  .strip a:hover { background: var(--bg); }
+  .strip a.java { border-color: var(--blue); color: var(--blue); }
+
+  /* app header */
+  header { background: linear-gradient(90deg, var(--navy), var(--navy2)); color: #fff; padding: 14px 22px; display: flex; align-items: center; gap: 14px; }
+  header img { width: 42px; height: 42px; border-radius: 10px; }
+  header h1 { margin: 0; font-size: 20px; font-weight: 600; }
+  header .sub { color: #BFD3F2; font-size: 12px; margin-top: 2px; }
+  header .spacer { flex: 1; }
+  header .date { color: #DCE7F7; margin-right: 8px; white-space: nowrap; }
+  .hbtn { border: 0; border-radius: 8px; padding: 8px 14px; font-weight: 600; }
+  .hbtn.dark { background: #1E4F8F; color: #fff; }
+  .hbtn.dark:hover { background: #2a5fa6; }
+  .hbtn.light { background: #fff; color: var(--blue); }
+  .hbtn.light:hover { background: #EEF4FF; }
+
+  main { padding: 16px 18px 0; max-width: 1500px; margin: 0 auto; }
+
+  /* summary cards */
+  .cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px 12px 18px; position: relative; text-align: left; overflow: hidden; }
+  .card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c); }
+  button.card:hover { border-color: var(--c); }
+  .card.active { border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 6%, #fff); padding: 11px 13px 11px 17px; }
+  .card .label { font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .card .num { font-size: 28px; font-weight: 600; color: var(--c); line-height: 1.25; margin-top: 2px; }
+  .card .cap { font-size: 11.5px; color: var(--muted); }
+
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 12px; margin-top: 12px; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 10px; }
+
+  /* table panel */
+  .tools { display: flex; gap: 8px; align-items: center; padding: 12px 14px; flex-wrap: wrap; }
+  .search { display: flex; align-items: center; gap: 6px; border: 1px solid var(--border); border-radius: 8px; padding: 0 10px; height: 32px; width: 260px; background: #fff; }
+  .search:focus-within { border-color: var(--blue); }
+  .search input { border: 0; outline: 0; font: inherit; width: 100%; }
+  select, .field input { font: inherit; border: 1px solid var(--border); border-radius: 8px; height: 32px; padding: 0 8px; background: #fff; color: var(--text); }
+  .tools .spacer { flex: 1; }
+  .tbtn { border: 1px solid var(--border); background: #fff; border-radius: 8px; padding: 6px 12px; color: var(--text); }
+  .tbtn:hover:not(:disabled) { background: var(--bg); }
+  .tbtn:disabled { color: #A0AEC0; background: #F1F5F9; }
+  .tbtn.danger:not(:disabled) { color: var(--red); border-color: #FCA5A5; }
+  .tablewrap { overflow: auto; max-height: calc(100vh - 330px); min-height: 300px; border-top: 1px solid var(--border); }
+  table { border-collapse: collapse; width: 100%; min-width: 820px; }
+  th { position: sticky; top: 0; background: #fff; text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; padding: 9px 10px; border-bottom: 1px solid var(--border); cursor: pointer; user-select: none; white-space: nowrap; }
+  th.r, td.r { text-align: right; }
+  th:hover { color: var(--text); }
+  td { padding: 8px 10px; border-bottom: 1px solid #EEF2F6; white-space: nowrap; }
+  tbody tr:nth-child(even) { background: var(--zebra); }
+  tbody tr:hover { background: #EEF4FF; }
+  tbody tr.sel { background: var(--sel); }
+  td.days { font-weight: 600; }
+  td.qty.low { color: var(--purple); font-weight: 700; }
+  .pill { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; margin-right: 4px; color: var(--c); background: color-mix(in srgb, var(--c) 12%, #fff); }
+  .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
+  .tfoot { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; padding: 9px 14px; border-top: 1px solid var(--border); }
+  .empty { padding: 40px; text-align: center; color: var(--muted); }
+
+  /* sidebar */
+  .side { display: flex; flex-direction: column; gap: 12px; }
+  .side h2 { font-size: 14px; margin: 0; }
+  .side .head { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 14px 6px; }
+  .side .count { color: var(--red); font-size: 12px; font-weight: 600; }
+  .alerts { list-style: none; margin: 0; padding: 0 6px 8px; max-height: 260px; overflow: auto; }
+  .alerts li { display: flex; gap: 9px; padding: 7px 8px; border-radius: 8px; cursor: pointer; border-bottom: 1px solid #F1F5F9; }
+  .alerts li:hover { background: var(--bg); }
+  .alerts .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); margin-top: 5px; flex: none; }
+  .alerts .t { font-weight: 600; }
+  .alerts .d { color: var(--c); font-size: 12px; }
+  .alerts .d span { color: var(--muted); }
+  .noalerts { color: var(--green); padding: 10px 14px 16px; }
+  .chart { display: flex; align-items: center; gap: 16px; padding: 8px 16px 16px; }
+  .legend div { display: flex; align-items: center; gap: 7px; margin: 5px 0; color: var(--text); font-size: 12px; }
+  .legend i { width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
+  .legend span { color: var(--muted); }
+
+  footer.status { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 4px 16px; color: var(--muted); font-size: 12px; }
+  #msg.ok { color: var(--green); } #msg.err { color: var(--red); }
+
+  /* dialogs */
+  dialog { border: 0; border-radius: 12px; padding: 0; width: min(520px, 94vw); box-shadow: 0 20px 50px rgba(15, 23, 42, .25); color: var(--text); }
+  dialog::backdrop { background: rgba(15, 23, 42, .35); }
+  .dlg { padding: 20px 22px; }
+  .dlg h3 { margin: 0 0 4px; font-size: 18px; }
+  .dlg p.hint { margin: 0 0 14px; color: var(--muted); }
+  .form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field.wide { grid-column: 1 / -1; }
+  .field label { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .field input:focus, select:focus { outline: 2px solid #BFDBFE; border-color: var(--blue); }
+  .quick { display: flex; gap: 6px; margin-top: 4px; }
+  .quick button { border: 1px solid var(--border); background: #fff; border-radius: 6px; padding: 3px 8px; font-size: 12px; }
+  .preview { grid-column: 1 / -1; background: var(--bg); border-radius: 8px; padding: 9px 12px; font-weight: 600; color: var(--muted); }
+  .error { color: var(--red); min-height: 18px; margin-top: 10px; font-weight: 600; }
+  .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+  .actions .save { background: var(--blue); color: #fff; border: 0; border-radius: 8px; padding: 8px 18px; font-weight: 600; }
+  .actions .save.red { background: var(--red); }
+  .actions .cancel { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 8px 16px; }
+  .radios { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+
+  @media (max-width: 1100px) {
+    .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid { grid-template-columns: 1fr; }
+    .tablewrap { max-height: 60vh; }
+  }
+  @media (max-width: 640px) {
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    header { flex-wrap: wrap; } header .date { display: none; }
+    .search { width: 100%; }
+  }
+</style>
 </head>
 <body>
-  <header>
-    <div class="bar">
-      <div class="brand">
-        <img src="icon.png" alt="">
-        <div>
-          <h1>Smart Medicine Inventory &amp; Expiry Alert System</h1>
-          <div class="sub">CS F213 Object-Oriented Programming mini project, BITS Pilani Dubai Campus</div>
-        </div>
-      </div>
-      <nav>
-        <a href="https://github.com/varshitmannem07/smart-medicine-inventory">Source code</a>
-        <a href="https://github.com/varshitmannem07/smart-medicine-inventory/releases/latest">Download app</a>
-        <a href="https://github.com/varshitmannem07/smart-medicine-inventory/blob/main/docs/Smart_Medicine_Inventory_Report.pdf">Report</a>
-        <button id="reset" title="Restore the original 40 sample batches">Reset demo data</button>
-      </nav>
-    </div>
-  </header>
+<div class="strip">
+  <div class="who"><b>CS F213 OOP mini project, BITS Pilani Dubai.</b> Team: Venkata Sai Varshith Mannem, Dorolla Sai Hansika, Mithra Rudrashetty, Hruday Reddy, Mahasvin Dommaraju, Virat Thipparthi</div>
+  <nav>
+    <a href="https://github.com/varshitmannem07/smart-medicine-inventory">Source code</a>
+    <a href="https://github.com/varshitmannem07/smart-medicine-inventory/releases/latest">Download app</a>
+    <a href="https://github.com/varshitmannem07/smart-medicine-inventory/blob/main/docs/Smart_Medicine_Inventory_Report.pdf">Report</a>
+    <a href="#" id="resetData" title="Restore the original 40 sample batches">Reset demo data</a>
+    <a class="java" href="java.html" title="Runs the actual Java Swing program in the browser; takes about half a minute to start">Run the Java version</a>
+  </nav>
+</div>
 
-  <div class="info">
-    <span><b>Team:</b> Venkata Sai Varshith Mannem, Dorolla Sai Hansika, Mithra Rudrashetty, Hruday Reddy, Mahasvin Dommaraju, Virat Thipparthi</span>
-    <span>This is the real Java Swing app running in your browser. The first start takes up to half a minute while Java loads. Changes are saved in this browser only.</span>
+<header>
+  <img src="icon.png" alt="">
+  <div>
+    <h1>Smart Medicine Inventory</h1>
+    <div class="sub">Expiry &amp; stock alert system &middot; Java OOP mini project (CS F213)</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="date" id="today"></div>
+  <button class="hbtn dark" id="exportBtn" title="Save all batches with their status to a CSV file (opens in Excel)">Export report</button>
+  <button class="hbtn light" id="addBtn" title="Add a new batch (Alt+N)">+ Add medicine</button>
+</header>
+
+<main>
+  <section class="cards" id="cards"></section>
+
+  <div class="grid">
+    <section class="panel">
+      <div class="tools">
+        <label class="search"><span aria-hidden="true">&#128269;</span><input id="search" placeholder="Search name, ID, category or batch" autocomplete="off"></label>
+        <select id="filter" title="Show only batches with this status">
+          <option>All</option><option>Expired</option><option>Expiring soon</option><option>Not near expiry</option><option>Low stock</option>
+        </select>
+        <div class="spacer"></div>
+        <button class="tbtn" id="editBtn" disabled title="Edit the selected batch (Enter or double-click)">Edit</button>
+        <button class="tbtn" id="stockBtn" disabled title="Receive or dispense units of the selected batch">Adjust stock</button>
+        <button class="tbtn danger" id="deleteBtn" disabled title="Delete the selected batch (Delete key)">Delete</button>
+      </div>
+      <div class="tablewrap" id="tablewrap">
+        <table>
+          <thead><tr id="thead"></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <div class="empty" id="empty" hidden>No batches match the search or filter.</div>
+      </div>
+      <div class="tfoot"><span id="showing"></span><span>Double-click a row to edit &middot; click a column title to sort</span></div>
+    </section>
+
+    <aside class="side">
+      <section class="panel">
+        <div class="head"><h2>Alerts</h2><span class="count" id="alertCount"></span></div>
+        <ul class="alerts" id="alerts"></ul>
+        <div class="noalerts" id="noAlerts" hidden>No alerts: every batch is in date and in stock.</div>
+      </section>
+      <section class="panel">
+        <div class="head"><h2>Expiry overview</h2></div>
+        <div class="chart"><svg id="donut" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Expiry overview chart"></svg><div class="legend" id="legend"></div></div>
+      </section>
+    </aside>
   </div>
 
-  <div id="app"></div>
-  <div id="error"></div>
+  <footer class="status">
+    <span id="msg"></span>
+    <span>Alt+N Add &middot; Ctrl+F Search &middot; Enter Edit &middot; Del Delete &middot; F5 Refresh &nbsp;&nbsp; Data: saved in this browser</span>
+  </footer>
+</main>
 
-  <footer>Java runs in the browser with <a href="https://cheerpj.com">CheerpJ</a> (Built with CheerpJ). No data leaves your computer.</footer>
+<dialog id="formDlg">
+  <form class="dlg" id="medForm" novalidate>
+    <h3 id="formTitle">Add medicine</h3>
+    <p class="hint" id="formHint">Enter the details of the new batch. All fields are required.</p>
+    <div class="form">
+      <div class="field"><label for="fId">Medicine ID</label><input id="fId"></div>
+      <div class="field"><label for="fBatch">Batch number</label><input id="fBatch"></div>
+      <div class="field wide"><label for="fName">Medicine name</label><input id="fName"></div>
+      <div class="field"><label for="fCat">Category</label><input id="fCat" list="cats"><datalist id="cats"></datalist></div>
+      <div class="field"><label for="fQty">Quantity (units)</label><input id="fQty" inputmode="numeric"></div>
+      <div class="field"><label for="fPrice">Unit price</label><input id="fPrice" inputmode="decimal"></div>
+      <div class="field"><label for="fExp">Expiry date (YYYY-MM-DD)</label><input id="fExp" placeholder="2027-06-20">
+        <div class="quick"><button type="button" data-m="1">+1 month</button><button type="button" data-m="6">+6 months</button><button type="button" data-m="12">+1 year</button></div>
+      </div>
+      <div class="preview" id="preview"></div>
+    </div>
+    <div class="error" id="formError"></div>
+    <div class="actions"><button type="button" class="cancel" id="formCancel">Cancel</button><button type="submit" class="save">Save</button></div>
+  </form>
+</dialog>
 
-  <script type="module">
-    // Folder of this page inside CheerpJ's /app/ mount (the web server root).
-    const base = "/app" + location.pathname.replace(/[^/]*$/, "");
-    const params = new URLSearchParams(location.search);
+<dialog id="stockDlg">
+  <form class="dlg" id="stockForm" novalidate>
+    <h3>Adjust stock</h3>
+    <p class="hint" id="stockInfo"></p>
+    <div class="radios">
+      <label><input type="radio" name="dir" value="in" checked> Receive stock (add units)</label>
+      <label><input type="radio" name="dir" value="out"> Dispense / remove units</label>
+    </div>
+    <div class="field"><label for="sUnits">Units</label><input id="sUnits" inputmode="numeric"></div>
+    <div class="error" id="stockError"></div>
+    <div class="actions"><button type="button" class="cancel" id="stockCancel">Cancel</button><button type="submit" class="save">OK</button></div>
+  </form>
+</dialog>
 
-    document.getElementById("reset").addEventListener("click", () => {
-      if (confirm("Restore the original 40 sample batches? Your changes in this browser will be lost.")) {
-        location.search = "?reset=1";
-      }
-    });
+<dialog id="delDlg">
+  <form class="dlg" id="delForm">
+    <h3>Confirm deletion</h3>
+    <p id="delText"></p>
+    <div class="actions"><button type="button" class="cancel" id="delNo">No</button><button type="submit" class="save red">Yes, delete</button></div>
+  </form>
+</dialog>
 
-    try {
-      await cheerpjInit({
-        version: 11,
-        // Exported reports go to /files/downloads/, which the browser downloads.
-        javaProperties: ["user.home=/files/downloads"],
-        // Let the app handle its own shortcuts instead of the browser.
-        overrideShortcuts: e => e.key === "F5" || (e.ctrlKey && ["f", "n", "e"].includes(e.key.toLowerCase())),
-      });
+<script type="text/csv" id="sample">
+id,name,category,batch,quantity,price,expiry
+M01,Paracetamol 500mg,Analgesic,B101,120,8.50,2027-06-20
+M02,Cetirizine 10mg,Antihistamine,B102,25,12.00,2026-12-28
+M03,Vitamin C 500mg,Supplement,B103,4,18.00,2027-08-15
+M04,Amoxicillin 250mg,Antibiotic,B104,15,20.00,2026-11-01
+M05,Ibuprofen 400mg,Analgesic,B105,6,9.00,2026-12-20
+M06,Metformin 500mg,Antidiabetic,B106,80,15.50,2027-03-10
+M07,Omeprazole 20mg,Antacid,B107,40,22.00,2026-12-31
+M08,Azithromycin 500mg,Antibiotic,B108,3,35.00,2027-02-14
+M09,Salbutamol Inhaler,Respiratory,B109,12,28.00,2026-11-20
+M10,Insulin Glargine,Antidiabetic,B110,8,95.00,2027-01-02
+M11,Loratadine 10mg,Antihistamine,B111,60,10.00,2027-09-30
+M12,ORS Sachets,Rehydration,B112,150,2.50,2027-04-18
+M13,Amlodipine 5mg,Cardiovascular,B113,55,14.00,2027-05-05
+M14,Cough Syrup 100ml,Respiratory,B114,18,16.00,2026-10-15
+M15,Multivitamin Tablets,Supplement,B115,9,25.00,2027-11-30
+M16,Atorvastatin 20mg,Cardiovascular,B116,70,18.00,2027-07-12
+M17,Pantoprazole 40mg,Antacid,B117,35,19.50,2027-04-02
+M18,Diclofenac Gel 30g,Analgesic,B118,22,14.75,2026-12-15
+M19,Clopidogrel 75mg,Cardiovascular,B119,7,32.00,2027-06-30
+M20,Levothyroxine 50mcg,Hormone,B120,90,11.25,2027-10-18
+M21,Montelukast 10mg,Respiratory,B121,28,24.00,2026-11-28
+M22,Ciprofloxacin 500mg,Antibiotic,B122,2,27.50,2027-03-22
+M23,Doxycycline 100mg,Antibiotic,B123,45,21.00,2027-01-25
+M24,Losartan 50mg,Cardiovascular,B124,64,16.80,2027-08-09
+M25,Fexofenadine 120mg,Antihistamine,B125,33,15.00,2026-12-24
+M26,Folic Acid 5mg,Supplement,B126,140,4.50,2028-01-31
+M27,Calcium + Vitamin D3,Supplement,B127,5,22.50,2027-05-20
+M28,Insulin Lispro,Antidiabetic,B128,6,88.00,2026-12-29
+M29,Glimepiride 2mg,Antidiabetic,B129,50,13.20,2027-09-14
+M30,Prednisolone 5mg,Corticosteroid,B130,38,9.80,2026-11-10
+M31,Hydrocortisone Cream 1%,Dermatology,B131,17,12.40,2027-02-03
+M32,Clotrimazole Cream 20g,Dermatology,B132,26,10.60,2027-06-08
+M33,Ondansetron 4mg,Antiemetic,B133,9,29.00,2027-01-19
+M34,Loperamide 2mg,Antidiarrheal,B134,48,7.25,2027-12-05
+M35,Aspirin 75mg,Cardiovascular,B135,200,3.50,2027-11-11
+M36,Saline Nasal Spray,Respiratory,B136,31,8.90,2026-12-10
+M37,Chlorhexidine Mouthwash,Antiseptic,B137,24,13.00,2027-04-27
+M38,Paracetamol Syrup 120ml,Analgesic,B138,14,11.50,2026-12-02
+M39,Zinc Tablets 20mg,Supplement,B139,85,6.00,2027-08-31
+M40,Lubricant Eye Drops 10ml,Ophthalmic,B140,3,17.00,2027-03-15
+</script>
+<script>
+"use strict";
+// Same rules as the Java classes: Medicine.EXPIRY_WARNING_DAYS and LOW_STOCK_THRESHOLD.
+const EXPIRY_WARNING_DAYS = 30, LOW_STOCK_THRESHOLD = 10;
+const EXPIRED = "Expired", SOON = "Expiring soon", OK = "Not near expiry", LOW = "Low stock";
+const COLOR = { [EXPIRED]: "var(--red)", [SOON]: "var(--amber)", [OK]: "var(--green)", [LOW]: "var(--purple)" };
+const STORE = "smart-medicine-inventory-v1";
+const $ = id => document.getElementById(id);
 
-      // The app reads data/medicines.csv from its working folder, /files/ (browser storage).
-      // Copy the sample data there on the first visit, or when Reset was clicked.
-      const lib = await cheerpjRunLibrary("");
-      const Files = await lib.java.nio.file.Files;
-      const Paths = await lib.java.nio.file.Paths;
-      const Copy = await lib.java.nio.file.StandardCopyOption;
-      const target = await Paths.get("/files/data/medicines.csv");
-      if (params.has("reset") || !(await Files.exists(target, []))) {
-        await Files.createDirectories(await Paths.get("/files/data"), []);
-        await Files.createDirectories(await Paths.get("/files/downloads"), []);
-        await Files.copy(await Paths.get(base + "medicines.csv"), target, [await Copy.REPLACE_EXISTING]);
-      }
-      if (params.has("reset")) history.replaceState(null, "", location.pathname);
+// ---------- dates (whole days, like LocalDate) ----------
+const pad = n => String(n).padStart(2, "0");
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+function parseDate(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s.trim());
+  if (!m) return null;
+  const d = new Date(+m[1], +m[2] - 1, +m[3]);
+  return d.getFullYear() === +m[1] && d.getMonth() === +m[2] - 1 && d.getDate() === +m[3] ? d : null;
+}
+const dayNo = d => Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+const todayDate = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const showDate = s => { const d = parseDate(s); return `${pad(d.getDate())} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+function addMonths(d, n) {   // like LocalDate.plusMonths: clamps to the last day of the month
+  const t = new Date(d.getFullYear(), d.getMonth() + n, 1);
+  const last = new Date(t.getFullYear(), t.getMonth() + 1, 0).getDate();
+  return new Date(t.getFullYear(), t.getMonth(), Math.min(d.getDate(), last));
+}
 
-      cheerpjCreateDisplay(-1, -1, document.getElementById("app"));
-      await cheerpjRunJar(base + "MedicineInventory.jar");
-    } catch (e) {
-      console.error(e);
-      const box = document.getElementById("error");
-      box.style.display = "block";
-      box.textContent = "The demo could not start in this browser (" + e + "). Try Chrome or Edge, or download the app instead.";
-    }
-  </script>
+// ---------- money in cents, so 0.1 + 0.2 problems never appear ----------
+const cents = price => Math.round(parseFloat(price) * 100);
+const money = c => (c / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+// ---------- the model (mirrors Medicine) ----------
+const daysLeft = (m, today) => dayNo(parseDate(m.expiry)) - dayNo(today);
+function expiryStatus(m, today) {
+  const d = daysLeft(m, today);
+  return d < 0 ? EXPIRED : d <= EXPIRY_WARNING_DAYS ? SOON : OK;
+}
+const lowStock = m => m.quantity < LOW_STOCK_THRESHOLD;
+const details = m => `${m.name} (${m.batch})`;
+const stockValue = m => cents(m.price) * m.quantity;
+
+function clean(value, field) {
+  if (value == null || value.trim() === "") throw new Error(`${field} must not be empty`);
+  if (/[\r\n,"]/.test(value)) throw new Error(`${field} must not contain commas, quotes or line breaks`);
+  return value.trim();
+}
+function makeMedicine(id, name, category, batch, quantity, price, expiry) {   // the Medicine constructor
+  name = clean(name, "Name");
+  if (quantity < 0) throw new Error("Negative quantity");
+  id = clean(id, "ID"); category = clean(category, "Category"); batch = clean(batch, "Batch");
+  if (parseFloat(price) < 0) throw new Error("Negative price");
+  return { id, name, category, batch, quantity, price, expiry };
+}
+
+// ---------- the manager (mirrors InventoryManager) ----------
+let medicines = [];
+let original = [];
+function parseCsv(text) {
+  const lines = text.replace(/^﻿/, "").trim().split(/\r?\n/);
+  if (lines[0] !== "id,name,category,batch,quantity,price,expiry") throw new Error("Invalid CSV header");
+  return lines.slice(1).map((line, i) => {
+    const p = line.split(",");
+    if (p.length !== 7) throw new Error(`Invalid CSV row ${i + 2}`);
+    return makeMedicine(p[0], p[1], p[2], p[3], parseInt(p[4], 10), p[5], p[6]);
+  });
+}
+function validate(list) {
+  const ids = new Set();
+  for (const m of list) {
+    const k = m.id.toLowerCase();
+    if (ids.has(k)) throw new Error("Duplicate ID: " + m.id);
+    ids.add(k);
+  }
+}
+function commit(next) {         // check, save, and only then replace the list
+  validate(next);
+  localStorage.setItem(STORE, JSON.stringify(next));
+  medicines = next;
+}
+const indexOf = id => { const i = medicines.findIndex(m => m.id === id); if (i < 0) throw new Error("Record not found: " + id); return i; };
+const addMedicine = m => commit([...medicines, m]);
+const updateMedicine = (id, m) => { const next = [...medicines]; next[indexOf(id)] = m; commit(next); };
+const deleteMedicine = id => { const next = [...medicines]; next.splice(indexOf(id), 1); commit(next); };
+function adjustStock(id, change) {
+  const cur = medicines[indexOf(id)];
+  const q = cur.quantity + change;
+  if (q < 0) throw new Error(`Cannot remove ${-change} units: only ${cur.quantity} in stock`);
+  updateMedicine(id, { ...cur, quantity: q });
+}
+function nextId() {
+  let max = 0;
+  for (const m of medicines) if (/^[Mm]\d+$/.test(m.id)) max = Math.max(max, parseInt(m.id.slice(1), 10));
+  return "M" + pad(max + 1);
+}
+const categories = () => [...new Set(medicines.map(m => m.category))].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }));
+function search(query, filter, today) {
+  const q = query.toLowerCase().trim();
+  return medicines.filter(m => {
+    const text = [m.id, m.name, m.category, m.batch].join(" ").toLowerCase();
+    const f = filter === "All" || filter === expiryStatus(m, today) || (filter === LOW && lowStock(m));
+    return text.includes(q) && f;
+  });
+}
+// The two AlertService implementations, called in one loop
+const alertServices = [
+  { generateAlerts: (list, today) => list.filter(m => daysLeft(m, today) <= EXPIRY_WARNING_DAYS).map(m => details(m) + ": " + expiryStatus(m, today)) },
+  { generateAlerts: list => list.filter(lowStock).map(m => details(m) + ": " + LOW) },
+];
+const alerts = today => alertServices.flatMap(s => s.generateAlerts(medicines, today));
+
+// ---------- the window (mirrors InventoryGUI) ----------
+const COLS = [
+  { key: "id", title: "ID", get: m => m.id },
+  { key: "name", title: "Name", get: m => m.name },
+  { key: "category", title: "Category", get: m => m.category },
+  { key: "batch", title: "Batch", get: m => m.batch },
+  { key: "qty", title: "Qty", get: m => m.quantity, r: true },
+  { key: "price", title: "Price", get: m => cents(m.price), r: true },
+  { key: "expiry", title: "Expiry", get: m => m.expiry },
+  { key: "days", title: "Days left", get: (m, t) => daysLeft(m, t), r: true },
+  { key: "status", title: "Expiry status", get: (m, t) => ["Expired", "Expiring soon", "Not near expiry"].indexOf(expiryStatus(m, t)) * 1000 + daysLeft(m, t) },
+];
+let sortKey = "days", sortAsc = true, selectedId = null, activeCard = "All";
+
+function daysText(d) { return d < 0 ? `${-d} ${d === -1 ? "day" : "days"} ago` : d === 0 ? "Today" : `${d} ${d === 1 ? "day" : "days"}`; }
+function alertDetail(m, type, today) {
+  if (type === LOW) return `${m.quantity} ${m.quantity === 1 ? "unit" : "units"} left`;
+  const d = daysLeft(m, today);
+  return d < 0 ? `${-d} ${d === -1 ? "day" : "days"} ago` : d === 0 ? "expires today" : `${d} ${d === 1 ? "day" : "days"} left`;
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pill = label => `<span class="pill" style="--c:${COLOR[label]}">${label}</span>`;
+
+function message(text, kind) {
+  const el = $("msg"); el.textContent = text; el.className = kind || "";
+}
+function saved(text) {
+  const n = new Date();
+  message(`Saved:  ${text}   ·   ${pad(n.getHours())}:${pad(n.getMinutes())}:${pad(n.getSeconds())}`, "ok");
+}
+function safe(task) {           // like InventoryGUI.safe(): errors become a message, never a crash
+  try { task(); } catch (e) { message("Input or storage error: " + e.message, "err"); alert(e.message); }
+}
+
+function renderCards(today) {
+  let exp = 0, soon = 0, low = 0, units = 0, value = 0, lost = 0;
+  for (const m of medicines) {
+    const s = expiryStatus(m, today);
+    if (s === EXPIRED) { exp++; lost += stockValue(m); } else if (s === SOON) soon++;
+    if (lowStock(m)) low++;
+    units += m.quantity; value += stockValue(m);
+  }
+  const cards = [
+    ["All", "Total batches", medicines.length, `${units.toLocaleString("en-US")} units in stock`, "var(--blue)"],
+    [EXPIRED, "Expired", exp, `Value at risk: ${money(lost)}`, "var(--red)"],
+    [SOON, "Expiring soon", soon, `Within ${EXPIRY_WARNING_DAYS} days`, "var(--amber)"],
+    [LOW, "Low stock", low, `Fewer than ${LOW_STOCK_THRESHOLD} units`, "var(--purple)"],
+    [null, "Stock value", money(value), "Unit price × quantity", "var(--teal)"],
+  ];
+  $("cards").innerHTML = cards.map(([f, label, num, cap, c]) => f
+    ? `<button class="card${activeCard === f ? " active" : ""}" data-filter="${f}" style="--c:${c}" title="Show ${label.toLowerCase()}"><div class="label">${label}</div><div class="num">${num}</div><div class="cap">${cap}</div></button>`
+    : `<div class="card" style="--c:${c}"><div class="label">${label}</div><div class="num">${num}</div><div class="cap">${cap}</div></div>`).join("");
+  return { exp, soon, ok: medicines.length - exp - soon };
+}
+
+function renderTable(today) {
+  const col = COLS.find(c => c.key === sortKey);
+  const rows = search($("search").value, $("filter").value, today)
+    .map((m, i) => ({ m, i, k: col.get(m, today) }))
+    .sort((a, b) => (a.k < b.k ? -1 : a.k > b.k ? 1 : a.i - b.i) * (sortAsc ? 1 : -1))
+    .map(r => r.m);
+  $("thead").innerHTML = COLS.map(c => `<th class="${c.r ? "r" : ""}" data-key="${c.key}">${c.title}${c.key === sortKey ? (sortAsc ? "  ↑" : "  ↓") : ""}</th>`).join("");
+  $("tbody").innerHTML = rows.map(m => {
+    const d = daysLeft(m, today), s = expiryStatus(m, today);
+    const dc = s === EXPIRED ? "var(--red)" : s === SOON ? "var(--amber)" : "var(--text)";
+    return `<tr data-id="${esc(m.id)}" class="${m.id === selectedId ? "sel" : ""}">
+      <td>${esc(m.id)}</td><td>${esc(m.name)}</td><td>${esc(m.category)}</td><td>${esc(m.batch)}</td>
+      <td class="r qty${lowStock(m) ? " low" : ""}">${m.quantity}</td><td class="r">${money(cents(m.price))}</td>
+      <td>${showDate(m.expiry)}</td><td class="r days" style="color:${dc}">${daysText(d)}</td>
+      <td>${pill(s)}${lowStock(m) ? pill(LOW) : ""}</td></tr>`;
+  }).join("");
+  $("empty").hidden = rows.length > 0;
+  $("showing").textContent = `Showing ${rows.length} of ${medicines.length} batches`;
+  if (selectedId && !rows.some(m => m.id === selectedId)) selectedId = null;
+  updateButtons();
+}
+
+function renderAlerts(today) {
+  const rank = a => a.endsWith(EXPIRED) ? 0 : a.endsWith(SOON) ? 1 : 2;
+  const list = alerts(today).map((a, i) => ({ a, i })).sort((x, y) => rank(x.a) - rank(y.a) || x.i - y.i).map(x => x.a);
+  $("alertCount").textContent = list.length ? `${list.length} need attention` : "";
+  $("noAlerts").hidden = list.length > 0;
+  $("alerts").innerHTML = list.map(a => {
+    const cut = a.lastIndexOf(": "), det = a.slice(0, cut), type = a.slice(cut + 2);
+    const m = medicines.find(x => details(x) === det);
+    return `<li data-id="${esc(m.id)}" style="--c:${COLOR[type]}"><span class="dot"></span><div><div class="t">${esc(det)}</div><div class="d">${type} <span>· ${alertDetail(m, type, today)}</span></div></div></li>`;
+  }).join("");
+}
+
+function renderChart(c) {
+  const total = c.exp + c.soon + c.ok, r = 46, C = 2 * Math.PI * r;
+  let off = 0, arcs = "";
+  for (const [n, col] of [[c.exp, "var(--red)"], [c.soon, "var(--amber)"], [c.ok, "var(--green)"]]) {
+    if (!n) continue;
+    const len = C * n / total;
+    arcs += `<circle cx="60" cy="60" r="${r}" fill="none" stroke="${col}" stroke-width="16" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`;
+    off += len;
+  }
+  $("donut").innerHTML = (total ? arcs : `<circle cx="60" cy="60" r="${r}" fill="none" stroke="#E2E8F0" stroke-width="16"/>`) +
+    `<text x="60" y="62" text-anchor="middle" font-size="24" font-weight="600" fill="#0F172A">${total}</text><text x="60" y="80" text-anchor="middle" font-size="11" fill="#64748B">batches</text>`;
+  const pct = n => total ? ` (${Math.round(100 * n / total)}%)` : "";
+  $("legend").innerHTML = [[EXPIRED, c.exp], [SOON, c.soon], [OK, c.ok]]
+    .map(([l, n]) => `<div style="--c:${COLOR[l]}"><i></i>${l} <b>${n}</b><span>${pct(n)}</span></div>`).join("");
+}
+
+function refresh() {
+  const today = todayDate();
+  $("today").textContent = today.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).replace(",", "");
+  const counts = renderCards(today);
+  renderTable(today);
+  renderAlerts(today);
+  renderChart(counts);
+}
+function updateButtons() {
+  const has = !!selectedId;
+  ["editBtn", "stockBtn", "deleteBtn"].forEach(id => $(id).disabled = !has);
+}
+function select(id, scroll) {
+  selectedId = id;
+  document.querySelectorAll("#tbody tr").forEach(tr => tr.classList.toggle("sel", tr.dataset.id === id));
+  updateButtons();
+  if (scroll) document.querySelector(`#tbody tr[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: "center", behavior: "smooth" });
+}
+function reveal(id) {
+  if (!document.querySelector(`#tbody tr[data-id="${CSS.escape(id)}"]`)) {
+    $("search").value = ""; $("filter").value = "All"; activeCard = "All"; refresh();
+  }
+  select(id, true);
+}
+const selected = () => medicines.find(m => m.id === selectedId);
+
+// ---------- Add / Edit form (mirrors MedicineFormDialog) ----------
+let saveAction = null;
+function openForm(m) {
+  const f = id => $(id);
+  f("formTitle").textContent = m ? "Edit medicine" : "Add medicine";
+  f("formHint").textContent = m ? "Change the details of this batch, then press Save." : "Enter the details of the new batch. All fields are required.";
+  f("fId").value = m ? m.id : nextId();
+  f("fBatch").value = m ? m.batch : ""; f("fName").value = m ? m.name : ""; f("fCat").value = m ? m.category : "";
+  f("fQty").value = m ? m.quantity : ""; f("fPrice").value = m ? m.price : ""; f("fExp").value = m ? m.expiry : "";
+  f("cats").innerHTML = categories().map(c => `<option value="${esc(c)}">`).join("");
+  f("formError").textContent = "";
+  saveAction = m ? (x => updateMedicine(m.id, x)) : addMedicine;   // the SaveAction
+  updatePreview();
+  f("formDlg").showModal();
+  (m ? f("fName") : f("fBatch")).focus();
+}
+function updatePreview() {
+  const p = $("preview"), d = parseDate($("fExp").value);
+  if (!d) { p.style.color = "var(--muted)"; p.textContent = "Status preview: type the expiry date as YYYY-MM-DD or use a quick button"; return; }
+  const probe = { expiry: iso(d) }, today = todayDate(), days = daysLeft(probe, today), status = expiryStatus(probe, today);
+  const when = days < 0 ? `Expired ${-days} ${days === -1 ? "day" : "days"} ago` : days === 0 ? "Expires today" : `Expires in ${days} ${days === 1 ? "day" : "days"}`;
+  const q = $("fQty").value.trim();
+  const stock = /^\d+$/.test(q) && +q < LOW_STOCK_THRESHOLD ? "   ·   " + LOW : "";
+  p.style.color = COLOR[status];
+  p.textContent = `Status preview:  ${when}  →  ${status}${stock}`;
+}
+function readForm() {
+  const q = $("fQty").value.trim(), pr = $("fPrice").value.trim(), ex = $("fExp").value.trim();
+  if (!/^[+-]?\d+$/.test(q)) throw new Error("Quantity must be a whole number, e.g. 25");
+  if (!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(pr)) throw new Error("Unit price must be a number, e.g. 12.50");
+  const d = parseDate(ex);
+  if (!d) throw new Error("Expiry must be a real date in YYYY-MM-DD format, e.g. 2027-06-20");
+  return makeMedicine($("fId").value, $("fName").value, $("fCat").value, $("fBatch").value, parseInt(q, 10), pr.replace(/^\+/, ""), iso(d));
+}
+
+// ---------- events ----------
+$("cards").addEventListener("click", e => {
+  const c = e.target.closest("[data-filter]"); if (!c) return;
+  activeCard = c.dataset.filter; $("filter").value = activeCard; refresh();
+});
+$("filter").addEventListener("change", () => { activeCard = $("filter").value === "Not near expiry" ? null : $("filter").value; refresh(); });
+$("search").addEventListener("input", refresh);
+$("thead").addEventListener("click", e => {
+  const th = e.target.closest("th"); if (!th) return;
+  if (sortKey === th.dataset.key) sortAsc = !sortAsc; else { sortKey = th.dataset.key; sortAsc = true; }
+  refresh();
+});
+$("tbody").addEventListener("click", e => { const tr = e.target.closest("tr"); if (tr) select(tr.dataset.id); });
+$("tbody").addEventListener("dblclick", e => { const tr = e.target.closest("tr"); if (tr) { select(tr.dataset.id); openForm(selected()); } });
+$("alerts").addEventListener("click", e => { const li = e.target.closest("li"); if (li) reveal(li.dataset.id); });
+
+$("addBtn").addEventListener("click", () => openForm(null));
+$("editBtn").addEventListener("click", () => selected() && openForm(selected()));
+["fExp", "fQty"].forEach(id => $(id).addEventListener("input", updatePreview));
+document.querySelectorAll(".quick button").forEach(b => b.addEventListener("click", () => {
+  $("fExp").value = iso(addMonths(todayDate(), +b.dataset.m)); updatePreview();
+}));
+$("formCancel").addEventListener("click", () => $("formDlg").close());
+$("medForm").addEventListener("submit", e => {
+  e.preventDefault();
+  try {
+    const m = readForm(), editing = $("formTitle").textContent.startsWith("Edit");
+    saveAction(m);
+    $("formDlg").close();
+    selectedId = m.id; refresh(); reveal(m.id);
+    saved(`${editing ? "Updated" : "Added"} ${details(m)}`);
+  } catch (err) { $("formError").textContent = err.message; }
+});
+
+$("stockBtn").addEventListener("click", () => {
+  const m = selected(); if (!m) return;
+  $("stockInfo").innerHTML = `<b>${esc(details(m))}</b><br>Currently in stock: ${m.quantity} units`;
+  $("sUnits").value = ""; $("stockError").textContent = "";
+  $("stockDlg").showModal(); $("sUnits").focus();
+});
+$("stockCancel").addEventListener("click", () => $("stockDlg").close());
+$("stockForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const m = selected(), v = $("sUnits").value.trim();
+  try {
+    if (!/^\d+$/.test(v) || +v <= 0) throw new Error("Units must be a whole number above 0, e.g. 20");
+    const n = +v, out = document.querySelector('input[name="dir"]:checked').value === "out";
+    adjustStock(m.id, out ? -n : n);
+    $("stockDlg").close(); refresh(); select(m.id);
+    saved(`${out ? "Dispensed" : "Received"} ${n} units of ${details(m)} → now ${selected().quantity} in stock`);
+  } catch (err) { $("stockError").textContent = err.message; }
+});
+
+$("deleteBtn").addEventListener("click", () => {
+  const m = selected(); if (!m) return;
+  $("delText").textContent = `Delete ${details(m)}? This removes the batch from the inventory.`;
+  $("delDlg").showModal();
+});
+$("delNo").addEventListener("click", () => $("delDlg").close());
+$("delForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const m = selected();
+  safe(() => { deleteMedicine(m.id); selectedId = null; $("delDlg").close(); refresh(); saved(`Deleted ${details(m)}`); });
+});
+
+$("exportBtn").addEventListener("click", () => {   // mirrors ReportExporter
+  const today = todayDate();
+  const rows = [...medicines].map((m, i) => ({ m, i })).sort((a, b) => daysLeft(a.m, today) - daysLeft(b.m, today) || a.i - b.i).map(x => x.m);
+  const lines = ["ID,Name,Category,Batch,Quantity,Unit price,Stock value,Expiry date,Days left,Expiry status,Stock status"]
+    .concat(rows.map(m => [m.id, m.name, m.category, m.batch, m.quantity, m.price, (stockValue(m) / 100).toFixed(2), m.expiry,
+      daysLeft(m, today), expiryStatus(m, today), lowStock(m) ? LOW : "Sufficient"].join(",")));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([lines.join("\r\n") + "\r\n"], { type: "text/csv" }));
+  a.download = `inventory_report_${iso(today)}.csv`;
+  a.click(); URL.revokeObjectURL(a.href);
+  saved("Report exported to " + a.download);
+});
+
+$("resetData").addEventListener("click", e => {
+  e.preventDefault();
+  if (!confirm("Restore the original 40 sample batches? Your changes in this browser will be lost.")) return;
+  localStorage.removeItem(STORE); medicines = original.map(m => ({ ...m })); selectedId = null; refresh();
+  message(`Restored ${medicines.length} sample batches`, "ok");
+});
+
+document.addEventListener("keydown", e => {
+  if (document.querySelector("dialog[open]")) return;
+  const k = e.key.toLowerCase();
+  if ((e.altKey || e.ctrlKey) && k === "n") { e.preventDefault(); openForm(null); }
+  else if (e.ctrlKey && k === "f") { e.preventDefault(); $("search").focus(); $("search").select(); }
+  else if (e.ctrlKey && k === "e" && selected()) { e.preventDefault(); openForm(selected()); }
+  else if (e.key === "F5") { e.preventDefault(); refresh(); message("Refreshed", "ok"); }
+  else if (document.activeElement === $("search") || document.activeElement === $("filter")) return;
+  else if (e.key === "Enter" && selected()) { e.preventDefault(); openForm(selected()); }
+  else if (e.key === "Delete" && selected()) { e.preventDefault(); $("deleteBtn").click(); }
+  else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && selectedId) {
+    e.preventDefault();
+    const trs = [...document.querySelectorAll("#tbody tr")], i = trs.findIndex(t => t.dataset.id === selectedId);
+    const n = trs[i + (e.key === "ArrowDown" ? 1 : -1)]; if (n) select(n.dataset.id, true);
+  }
+});
+setInterval(refresh, 60000);   // statuses depend on the date, like the Swing Timer
+
+// ---------- start-up: the sample data is inlined below, so nothing has to load ----------
+const SAMPLE_CSV = document.getElementById("sample").textContent;
+try {
+  original = parseCsv(SAMPLE_CSV);
+  validate(original);
+  const stored = localStorage.getItem(STORE);
+  medicines = stored ? JSON.parse(stored) : original.map(m => ({ ...m }));
+  refresh();
+  message(`Loaded ${medicines.length} batches${stored ? " (your saved changes)" : ""}`);
+} catch (e) {
+  message("Cannot load the inventory: " + e.message, "err");
+}
+</script>
 </body>
 </html>
