@@ -23,6 +23,19 @@
   <img src="docs/images/demo.gif" alt="Tour of the app: dashboard, filtering by expired and low stock, live search, adding a medicine with live status preview, a rejected invalid input, and the adjust stock dialog" width="880">
 </p>
 
+## Find your code
+
+Each team member explains two files. Click your name's links to open the full code with line numbers.
+
+| Team member | Folder | File 1 | File 2 |
+| --- | --- | --- | --- |
+| Varshith Mannem | [`src/app`](https://github.com/varshitmannem07/smart-medicine-inventory/tree/main/src/app) | [Main.java](https://github.com/varshitmannem07/smart-medicine-inventory/blob/main/src/app/Main.java) | [InventoryGUI.java](https://github.com/varshitmannem07/smart-medicine-inventory/blob/main/src/app/InventoryGUI.java) |
+| Dorolla Sai Hansika | [`src/model`](https://github.com/varshitmannem07/smart-medicine-inventory/tree/main/src/model) | [Product.java](https://github.com/varshitmannem07/smart-medicine-inventory/blob/main/src/model/Product.java) | [Medicine.java](https://github.com/varshitmannem07/smart-medicine-inventory/blob/main/src/model/Medicine.java) |
+| Mithra Rudrashetty | [`src/alerts`](https://github.com/varshitmannem07/smart-medicine-inventory/tree/main/src/alerts) | [AlertService.java](https://github.com/varshitmannem07/smart-medicine-inventory/blob/main/src/alerts/AlertService.java) | [InventoryStats.java](https://github.com/varshitmannem07/smart-medicine-inventory/blob/main/src/alerts/InventoryStats.java) |
+| Hruday Reddy | [`src/manager`](https://github.com/varshitmannem07/smart-medicine-inventory/tree/main/src/manager) | [InventoryManager.java](https://github.com/varshitmannem07/smart-medicine-inventory/blob/main/src/manager/InventoryManager.java) | [MedicineFormDialog.java](https://github.com/varshitmannem07/smart-medicine-inventory/blob/main/src/manager/MedicineFormDialog.java) |
+| Mahasvin Dommaraju | [`src/storage`](https://github.com/varshitmannem07/smart-medicine-inventory/tree/main/src/storage) | [FileManager.java](https://github.com/varshitmannem07/smart-medicine-inventory/blob/main/src/storage/FileManager.java) | [InventoryTest.java](https://github.com/varshitmannem07/smart-medicine-inventory/blob/main/src/storage/InventoryTest.java) |
+| Virat Thipparthi | [`src/ui`](https://github.com/varshitmannem07/smart-medicine-inventory/tree/main/src/ui) | [UIComponents.java](https://github.com/varshitmannem07/smart-medicine-inventory/blob/main/src/ui/UIComponents.java) | [Renderers.java](https://github.com/varshitmannem07/smart-medicine-inventory/blob/main/src/ui/Renderers.java) |
+
 ## Why this matters
 
 - **Expired medicine is a safety problem, not just a stock problem.** A batch that quietly passes its date on the shelf can be handed to a patient. Catching it needs someone to compare every expiry date with today, every day.
