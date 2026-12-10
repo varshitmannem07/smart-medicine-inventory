@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://varshitmannem07.github.io/smart-medicine-inventory/"><img alt="Try it in your browser" src="https://img.shields.io/badge/try%20it-in%20your%20browser-0d9488?style=for-the-badge"></a>
   <a href="https://github.com/varshitmannem07/smart-medicine-inventory/releases/latest/download/MedicineInventory_Windows_App.zip"><img alt="Download for Windows" src="https://img.shields.io/badge/download-Windows%20app-2563eb?style=for-the-badge"></a>
   <a href="https://github.com/varshitmannem07/smart-medicine-inventory/releases/latest/download/MedicineInventory_JAR.zip"><img alt="Download JAR" src="https://img.shields.io/badge/download-runnable%20JAR-10b981?style=for-the-badge"></a>
   <a href="docs/Smart_Medicine_Inventory_Report.pdf"><img alt="Project report" src="https://img.shields.io/badge/read-project%20report-f59e0b?style=for-the-badge"></a>
@@ -123,17 +124,40 @@ The records are fictional. Their dates are chosen so these numbers stay the same
 
 ## How it works
 
+The code is 12 files, two per team member. Each box below is one file; each group is the person who explains it, and the arrows show which part uses which.
+
 ```mermaid
-flowchart LR
-    U([Pharmacist]) --> GUI[Swing GUI<br/>InventoryGUI · MedicineFormDialog]
-    GUI -->|add · edit · adjust · delete · search| M[InventoryManager]
-    M --> R[Medicine rules<br/>expired · expiring soon · low stock]
-    M --> A{{AlertService}}
-    A --> E[ExpiryAlertService]
-    A --> S[StockAlertService]
-    M -->|validate, then save| F[FileManager]
-    F <--> CSV[(data/medicines.csv)]
-    GUI --> X[ReportExporter] --> REP[(inventory_report.csv)]
+flowchart TB
+    subgraph P1["1 · Varshith: start and main window"]
+        direction LR
+        MAIN["Main.java"] --> GUI["InventoryGUI.java"]
+    end
+    subgraph P6["6 · Virat: how it looks"]
+        direction LR
+        UI["UIComponents.java"] ~~~ REN["Renderers.java"]
+    end
+    subgraph P4["4 · Hruday: changing data"]
+        direction LR
+        FORM["MedicineFormDialog.java"] --> MGR["InventoryManager.java"]
+    end
+    subgraph P3["3 · Mithra: alerts and numbers"]
+        direction LR
+        ALERT["AlertService.java"] ~~~ STATS["InventoryStats.java"]
+    end
+    subgraph P5["5 · Mahasvin: files and tests"]
+        direction LR
+        TEST["InventoryTest.java"] ~~~ FILE["FileManager.java"]
+    end
+    subgraph P2["2 · Hansika: data model"]
+        direction LR
+        MED["Medicine.java"] --> PROD["Product.java"]
+    end
+    P1 -->|draws with| P6
+    P1 -->|add / edit| P4
+    P4 -->|alerts, numbers| P3
+    P4 -->|load / save| P5
+    P3 -->|reads| P2
+    P5 -->|reads / writes| P2
 ```
 
 1. **Load.** On start-up `FileManager` reads `data/medicines.csv`, checks the header and turns each line into a `Medicine`. A bad line stops loading with an error naming the line number.
@@ -151,7 +175,7 @@ flowchart LR
 5. **Refresh.** The cards, table, alerts and chart are recalculated after every change, and every 60 seconds, because the statuses depend on the date.
 
 <details>
-<summary><b>Architecture, class and workflow diagrams</b></summary>
+<summary><b>Detailed diagrams from the report (architecture, all 24 classes, workflow)</b></summary>
 
 <br>
 
